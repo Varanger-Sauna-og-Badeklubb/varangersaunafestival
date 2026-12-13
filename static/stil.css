@@ -1,0 +1,233 @@
+/* Varanger saunafestival – stilark
+   Farger og skrift samlet øverst. Endre her, så endres hele siden. */
+
+:root {
+  --maks: 1320px;
+  --kant: clamp(20px, 4vw, 40px);
+}
+
+/* ---------- Fargetemaer ----------
+   Velges med "tema" i innhold/festival.json.
+   --glod er aksent for tekst (må tåle lesing), --glod-lys for flater og prikker.
+   --felt er fargefeltet øverst på hver side. */
+
+:root, [data-tema="midnattssol"] {
+  --bakgrunn: #FBF1E9; --bakgrunn-2: #F6D3C4;
+  --blekk: #1B1E2B; --tekst-2: #3A3B48; --dempet: #5E5A62; --strek: #E3C7BA;
+  --glod: #B5341C; --glod-lys: #E8643F;
+  --fjord: #17324A; --fjord-tekst: #FBE9DE; --fjord-dempet: #C7CCD6;
+  --felt: #F2A27E; --felt-tekst: #1B1E2B; --felt-dempet: #4A3A36; --felt-aksent: #7A1E0E;
+}
+[data-tema="multe"] {
+  --bakgrunn: #F1F2E8; --bakgrunn-2: #F6D9A8;
+  --blekk: #1E2418; --tekst-2: #3B4234; --dempet: #586050; --strek: #CBD0BC;
+  --glod: #9A4A08; --glod-lys: #E8892B;
+  --fjord: #2F3B25; --fjord-tekst: #F1F2E8; --fjord-dempet: #C3CBB4;
+  --felt: #E8892B; --felt-tekst: #1E2418; --felt-dempet: #3B2A12; --felt-aksent: #4A1F00;
+}
+[data-tema="tyttebaer"] {
+  --bakgrunn: #F6EFEF; --bakgrunn-2: #EBC9CE;
+  --blekk: #221416; --tekst-2: #4A3A3E; --dempet: #6A5A5E; --strek: #DDC6C9;
+  --glod: #B0213A; --glod-lys: #D8455C;
+  --fjord: #3B1E24; --fjord-tekst: #F6EFEF; --fjord-dempet: #D8BFC3;
+  --felt: #B0213A; --felt-tekst: #FFF4F4; --felt-dempet: #F6D3D8; --felt-aksent: #FFD9DE;
+}
+
+@font-face { font-family: 'Familjen Grotesk'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonter/familjen-grotesk-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Familjen Grotesk'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonter/familjen-grotesk-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Familjen Grotesk'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url(fonter/familjen-grotesk-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Familjen Grotesk'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url(fonter/familjen-grotesk-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(fonter/newsreader-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(fonter/newsreader-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bakgrunn); color: var(--blekk);
+  font-family: 'Familjen Grotesk', system-ui, sans-serif;
+  font-size: 18px; line-height: 1.55;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { color: var(--glod); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--glod); outline-offset: 3px; }
+h1, h2, h3 { font-weight: 400; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: clamp(34px, 4.5vw, 48px); line-height: 1.1; }
+p { margin: 0; }
+
+.hopp { position: absolute; left: -9999px; }
+.hopp:focus { left: var(--kant); top: 8px; background: var(--blekk); color: var(--bakgrunn); padding: 8px 14px; z-index: 10; }
+
+.ramme { max-width: var(--maks); margin: 0 auto; padding-inline: var(--kant); }
+.etikett { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dempet); }
+.etikett.glod { color: var(--glod); }
+.dempet { color: var(--dempet); }
+
+/* Topp */
+.topp { border-bottom: 1px solid var(--blekk); }
+.topp .ramme { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: baseline; justify-content: space-between; padding-block: 24px; }
+.logo { text-decoration: none; font-size: 22px; letter-spacing: -0.01em; }
+.meny { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; font-size: 16px; }
+.meny a { text-decoration: none; padding-block: 6px; }
+.meny a[aria-current="page"] { text-decoration: underline; }
+.knapp { display: inline-block; text-decoration: none; padding: 10px 18px; border: 1px solid var(--blekk); min-height: 44px; }
+.knapp:hover { background: var(--blekk); color: var(--bakgrunn); }
+
+/* Hero */
+.hero { display: flex; flex-wrap: wrap; gap: 40px 48px; align-items: flex-end; padding-block: clamp(48px, 7vw, 80px) 48px; }
+.hero-tittel { flex: 999 1 520px; min-width: 0; }
+.hero h1 { font-size: clamp(56px, 9vw, 132px); line-height: 0.95; letter-spacing: -0.035em; margin-top: 18px; }
+.hero-tekst { flex: 1 1 300px; max-width: 420px; }
+.hero-tekst p:first-child { font-size: 20px; margin-bottom: 24px; }
+.hero-tekst .datolinje { font-size: 16px; color: var(--dempet); border-top: 1px solid var(--blekk); padding-top: 14px; }
+.sidetittel { padding-block: clamp(48px, 7vw, 80px) 40px; border-bottom: 1px solid var(--blekk); }
+.sidetittel h1 { font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.03em; margin-top: 14px; }
+.sidetittel p.ingress { margin-top: 20px; font-size: 20px; max-width: 640px; }
+
+/* Bilder og plassholdere */
+.bilde { position: relative; background: var(--fjord); color: var(--fjord-tekst); overflow: hidden; }
+.bilde.tone1 { background: var(--glod-lys); color: var(--blekk); }
+.bilde.tone2 { background: var(--bakgrunn-2); color: var(--blekk); }
+.bilde.tone3 { background: var(--felt); color: var(--felt-tekst); }
+.bilde img { width: 100%; height: 100%; object-fit: cover; }
+.bilde .tekst { position: absolute; left: 14px; bottom: 12px; font-size: 13px; }
+.bilde.toppbilde { aspect-ratio: 16 / 7; width: 100%; }
+.bilde.portrett { aspect-ratio: 4 / 5; }
+
+/* Seksjoner */
+.seksjon { padding-block: clamp(64px, 8vw, 96px); }
+.seksjon-hode { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: baseline; margin-bottom: 40px; }
+.seksjon-hode.strek { border-top: 1px solid var(--blekk); padding-top: 24px; }
+.delt { display: flex; flex-wrap: wrap; gap: 32px 64px; }
+.delt > .venstre { flex: 1 1 240px; min-width: 0; }
+.delt > .hoyre { flex: 3 1 560px; min-width: 0; }
+.stor-tekst { font-size: clamp(21px, 2.2vw, 26px); line-height: 1.4; letter-spacing: -0.01em; }
+.spalter { display: flex; flex-wrap: wrap; gap: 32px 48px; }
+.spalter > * { flex: 1 1 320px; min-width: 0; }
+.brodtekst p + p { margin-top: 16px; }
+.brodtekst { color: var(--tekst-2); }
+
+.sitat { margin: 40px 0 0; padding-top: 32px; border-top: 1px solid var(--strek); display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: baseline; }
+.sitat p { flex: 3 1 420px; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.3; }
+.sitat footer { flex: 1 1 200px; font-size: 15px; color: var(--dempet); }
+
+/* Fjordlinja */
+.fjord { background: var(--fjord); color: var(--fjord-tekst); }
+.fjord .dempet, .fjord .linje-stopp p.saunaer { color: var(--fjord-dempet); }
+.fjord a:hover { color: var(--glod-lys); }
+.linje-rull { overflow-x: auto; padding-top: 12px; }
+.linje { min-width: 720px; display: grid; grid-template-columns: repeat(var(--antall, 4), minmax(0, 1fr)); border-top: 2px solid var(--fjord-tekst); list-style: none; margin: 0; padding: 0; }
+.linje-stopp { padding-right: 24px; }
+.linje-stopp .prikk { width: 18px; height: 18px; border-radius: 50%; background: var(--fjord); border: 2px solid var(--fjord-tekst); margin-top: -10px; }
+.linje-stopp.hoved .prikk { background: var(--glod-lys); border-color: var(--glod-lys); }
+.linje-stopp h3 { font-size: 30px; margin: 20px 0 8px; }
+.linje-stopp p.saunaer { font-size: 15px; line-height: 1.7; }
+
+/* Program som rutetabell */
+.tabell-rull { overflow-x: auto; }
+.rutetabell { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 17px; }
+.rutetabell th { text-align: left; font-weight: 400; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dempet); padding: 10px 16px 10px 0; border-bottom: 1px solid var(--blekk); }
+.rutetabell td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--strek); vertical-align: baseline; }
+.rutetabell td.tid { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rutetabell td.dag { color: var(--dempet); white-space: nowrap; }
+.rutetabell .hva small { display: block; font-size: 15px; color: var(--dempet); margin-top: 2px; }
+.rutetabell th:last-child, .rutetabell td:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.status-bestill { color: var(--glod); }
+.status-utsolgt { color: var(--dempet); }
+.rutetabell .dagskille td { padding-top: 40px; border-bottom: 1px solid var(--blekk); font-size: 22px; text-align: left; }
+
+/* Saunakort */
+.saunagrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 56px 32px; }
+.sauna .sted { margin: 16px 0 2px; }
+.sauna h3 { font-weight: 500; font-size: 24px; margin-bottom: 6px; letter-spacing: -0.01em; }
+.sauna p.om { font-size: 16px; color: var(--tekst-2); }
+.sauna p.lenke { font-size: 15px; margin-top: 8px; }
+.stoppgruppe + .stoppgruppe { margin-top: 80px; }
+.stoppgruppe > h2 { margin-bottom: 32px; padding-top: 24px; border-top: 1px solid var(--blekk); }
+
+/* Lister med nummer */
+.nummerliste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 40px; }
+.nummerliste li { padding: 18px 0; border-top: 1px solid var(--blekk); display: flex; gap: 16px; }
+.nummerliste li span:first-child { color: var(--glod); font-variant-numeric: tabular-nums; }
+.lys { background: var(--bakgrunn-2); }
+
+/* Spørsmål og svar */
+.sporsmal details { border-top: 1px solid var(--blekk); }
+.sporsmal details:last-child { border-bottom: 1px solid var(--blekk); }
+.sporsmal summary { cursor: pointer; padding: 18px 0; font-size: 20px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.sporsmal summary::-webkit-details-marker { display: none; }
+.sporsmal summary::after { content: "+"; color: var(--glod); }
+.sporsmal details[open] summary::after { content: "–"; }
+.sporsmal details > div { padding: 0 0 22px; max-width: 720px; color: var(--tekst-2); }
+
+/* Fri tekst (vilkår o.l.) */
+.artikkel { max-width: 760px; color: var(--tekst-2); }
+.artikkel h2 { font-size: 28px; color: var(--blekk); margin: 48px 0 12px; }
+.artikkel h3 { font-size: 21px; color: var(--blekk); margin: 28px 0 8px; font-weight: 500; letter-spacing: 0; }
+.artikkel p, .artikkel ul { margin: 0 0 14px; }
+.artikkel .plassholder { border: 1px dashed var(--glod); padding: 20px; color: var(--blekk); }
+
+/* Bunn */
+.bunn { border-top: 1px solid var(--blekk); }
+.bunn .ramme { display: flex; flex-wrap: wrap; gap: 40px 48px; justify-content: space-between; padding-block: 64px 48px; font-size: 16px; }
+.bunn .hilsen { font-size: 28px; letter-spacing: -0.01em; margin-bottom: 12px; }
+.bunn ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bunn .kol { flex: 1 1 200px; min-width: 0; }
+.bunn .kol.bred { flex: 2 1 340px; }
+
+/* Mobil */
+@media (max-width: 700px) {
+  .bilde.toppbilde { aspect-ratio: 4 / 3; }
+  .linje { min-width: 0; grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--fjord-tekst); margin-left: 9px; }
+  .linje-stopp { padding: 0 0 28px 24px; position: relative; }
+  .linje-stopp .prikk { position: absolute; left: -10px; top: 10px; margin: 0; }
+  .linje-stopp h3 { margin-top: 0; }
+  .topp .ramme { padding-block: 18px; }
+  .meny { gap: 4px 20px; }
+  .bilde.portrett { aspect-ratio: 4 / 3; }
+  /* Rutetabellen blir en liste på mobil */
+  .rutetabell { min-width: 0; }
+  .rutetabell thead { position: absolute; left: -9999px; }
+  .rutetabell tr { display: grid; grid-template-columns: auto auto 1fr; gap: 2px 12px; padding: 16px 0; border-bottom: 1px solid var(--strek); }
+  .rutetabell td { display: block; padding: 0; border: 0; }
+  .rutetabell td.hva { grid-column: 1 / -1; grid-row: 2; font-size: 19px; }
+  .rutetabell td:nth-child(3) { grid-column: 1 / -1; grid-row: 3; color: var(--dempet); font-size: 15px; }
+  .rutetabell td:last-child { grid-column: 3; grid-row: 1; text-align: right; }
+  .dagskille { border-bottom: 1px solid var(--blekk) !important; }
+  .rutetabell .dagskille td { grid-column: 1 / -1; padding-top: 24px; }
+}
+
+/* Fargefeltet øverst */
+.felt { background: var(--felt); color: var(--felt-tekst); }
+.felt .etikett, .felt .etikett.glod { color: var(--felt-aksent); }
+.felt .hero-tekst .datolinje { color: var(--felt-dempet); border-color: var(--felt-tekst); }
+.felt .sidetittel { border-bottom: 0; padding-bottom: clamp(48px, 6vw, 72px); }
+.felt .sidetittel p.ingress { color: var(--felt-tekst); }
+.felt a:hover { color: var(--felt-aksent); }
+.felt .bilde.toppbilde { margin-bottom: -1px; }
+.felt + .seksjon, .felt + section { border-top: 0; }
+
+/* Smakebiter når programmet ikke er klart */
+.smakebiter { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 40px; }
+.smakebiter li { border-top: 1px solid var(--blekk); padding: 18px 0 24px; }
+.smakebiter h3 { font-size: 22px; margin-bottom: 6px; }
+.smakebiter p { font-size: 16px; color: var(--tekst-2); }
+
+/* Temavelger (bare i forhåndsvisning) */
+.temavelger { position: fixed; left: 16px; bottom: 16px; z-index: 20; display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+  background: #fff; color: #111; padding: 8px 10px; box-shadow: 0 2px 12px rgba(0,0,0,.2); font-size: 14px; max-width: calc(100% - 32px); }
+.temavelger button { font: inherit; min-height: 44px; padding: 0 12px; border: 1px solid #111; background: #fff; color: #111; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.temavelger button[aria-pressed="true"] { background: #111; color: #fff; }
+.temavelger i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }

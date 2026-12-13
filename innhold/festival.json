@@ -1,0 +1,64 @@
+{
+  "navn": "Varanger saunafestival",
+  "tema": "midnattssol",
+  "aar": 2027,
+  "startdato": null,
+  "sluttdato": null,
+  "datoer_tekst": "Juni 2027 – datoene kommer",
+  "sted_tekst": "Vadsø og hele Varanger",
+  "smaatittel": "badstu · sauna · sávdnji",
+  "tittel": "Damp, folk\nog fjord.",
+  "ingress": "Fire dager med badstu langs Varangerfjorden – fra Vardø i øst til Bugøynes i vest.",
+  "toppbilde": {
+    "fil": "bilder/forside.jpg",
+    "alt": "Flyt, den flytende badstua i Vardø havn",
+    "kreditering": "Foto: Sunniva Tønsberg Gaski"
+  },
+  "domene": "https://www.varangersaunafestival.no",
+  "arrangor": "Varanger Sauna- og Badeklubb",
+  "arrangor_sted": "Vadsø",
+  "epost": "",
+  "instagram": "https://www.instagram.com/saunafestivalen/",
+  "facebook": "",
+  "stottespillere": [
+    "Heia Vadsø-fondet",
+    "Periode"
+  ],
+  "sitat": {
+    "tekst": "[LIM INN RAIJAS SITAT FRA DAGENS FORSIDE]",
+    "navn": "Raija Lönnblad",
+    "rolle": "deltaker i 2024"
+  },
+  "om_kort": "Badstua kom til Finnmark med finske innvandrere for flere hundre år siden. Her møtes kvensk, norsk-finsk og samisk historie – og i dampen møtes folk som bor her og folk som kommer langveis fra.",
+  "om_avsnitt": [
+    "Festivalen ble startet av ildsjeler i Varanger Sauna- og Badeklubb. Første gang var på den aller første nasjonale badstudagen i 2024, og samme år ble Vadsø kåret til Norges badstuhovedstad.",
+    "Du trenger ikke være erfaren. Ta med badetøy, håndkle og litt nysgjerrighet."
+  ],
+  "linjetekst": "Hopp på badekåpebussen, eller kjør selv. Hver stopp har sin egen badstu.",
+  "smakebiter": [
+    {
+      "tittel": "Aufguss",
+      "tekst": "Saunamestere som vifter varme og dufter gjennom rommet – et lite teaterstykke i dampen."
+    },
+    {
+      "tittel": "Badekåpebussen",
+      "tekst": "Rett fra badstua og inn på bussen i badekåpe, videre langs fjorden til neste badstu."
+    },
+    {
+      "tittel": "Saunafest i fjæra",
+      "tekst": "Ytrebyfjæra full av badstuer, marked og folk – med egne tider for barn, ungdom og voksne."
+    },
+    {
+      "tittel": "Et lite stykke Finland",
+      "tekst": "Storsauna med aufguss i Bugøynes, ishavsbadstu og saunaflåte – med RIB fra Vadsø."
+    },
+    {
+      "tittel": "Damebadstu",
+      "tekst": "Tradisjonell badstu bare for damer, i det gamle fjøset på Dolonenbadet."
+    },
+    {
+      "tittel": "Saunaquiz",
+      "tekst": "Hvor godt kan du egentlig badstu? Quiz på puben i Vadsø."
+    }
+  ]
+}

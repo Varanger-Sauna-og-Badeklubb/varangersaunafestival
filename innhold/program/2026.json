@@ -1,0 +1,111 @@
+{
+  "aar": 2026,
+  "publisert": true,
+  "melding": "",
+  "arrangementer": [
+    {
+      "dato": "2026-06-11", "start": "14:00", "slutt": "19:00",
+      "stopp": "Vadsø", "arena": "Dolonenbadet",
+      "tittel": "Tradisjonell sauna for damer",
+      "detaljer": "To runder: 14–16 og 17–19",
+      "status": "bestill",
+      "bestilling": "https://minside.periode.no/booking/wxLQrgPmNVnxEZQJEgpu/t1EB8WrI4zSFKMxqokRB"
+    },
+    {
+      "dato": "2026-06-11", "start": "17:00", "slutt": "21:00",
+      "stopp": "Kirkenes", "arena": "Kirkenes badstuforening",
+      "tittel": "Badstujurt",
+      "detaljer": "",
+      "status": "bestill",
+      "bestilling": "https://minside.periode.no/booking/wxLQrgPmNVnxEZQJEgpu/lHOZ6695a9kot4hELth9"
+    },
+    {
+      "dato": "2026-06-11", "start": "20:00", "slutt": "",
+      "stopp": "Vadsø", "arena": "Baja",
+      "tittel": "Pub med saunaquiz",
+      "detaljer": "",
+      "status": "apent",
+      "bestilling": ""
+    },
+    {
+      "dato": "2026-06-12", "start": "15:30", "slutt": "21:00",
+      "stopp": "Vardø", "arena": "Varanger View",
+      "tittel": "Badekåpebussen Vadsø–Vardø tur/retur",
+      "detaljer": "",
+      "status": "utsolgt",
+      "bestilling": "https://minside.periode.no/booking/wxLQrgPmNVnxEZQJEgpu/LhtiRebHjMlLyGc5K29o"
+    },
+    {
+      "dato": "2026-06-12", "start": "16:00", "slutt": "20:00",
+      "stopp": "Vadsø", "arena": "Varanger sauna- og badeklubb",
+      "tittel": "Badekåpebussen Vadsø–Vestre Jakobselv",
+      "detaljer": "",
+      "status": "utsolgt",
+      "bestilling": "https://minside.periode.no/booking/wxLQrgPmNVnxEZQJEgpu/u8AkAVh6SzZ4iUBLfSDW/2026-06-12/17:00"
+    },
+    {
+      "dato": "2026-06-12", "start": "18:00", "slutt": "19:00",
+      "stopp": "Vadsø", "arena": "Horisontti",
+      "tittel": "Aufguss med Lorna Little",
+      "detaljer": "Rabatt for medlemmer",
+      "status": "bestill",
+      "bestilling": "https://minside.periode.no/booking/ain5J08DxeR3nQyCvcp0/jB80Xf8Ote6lEFgxqCP7"
+    },
+    {
+      "dato": "2026-06-13", "start": "10:00", "slutt": "13:00",
+      "stopp": "Vadsø", "arena": "Ytrebyfjæra",
+      "tittel": "Horisontti saunafest – barn og familie",
+      "detaljer": "",
+      "status": "gratis",
+      "bestilling": "https://minside.periode.no/booking/wxLQrgPmNVnxEZQJEgpu/vkeq4JSFWeNIxA0mj8XV/2026-06-13/10:00"
+    },
+    {
+      "dato": "2026-06-13", "start": "10:00", "slutt": "",
+      "stopp": "Bugøynes", "arena": "Barents saunacamp",
+      "tittel": "Et lite stykke Finland i Norge",
+      "detaljer": "Storsauna med aufguss, Jäämeren sauna eller saunaflåte. RIB fra Vadsø som tillegg.",
+      "status": "bestill",
+      "bestilling": "https://minside.periode.no/booking/wxLQrgPmNVnxEZQJEgpu/AjUKW4adxGg6SDj5UbS6/2026-06-13/10:00"
+    },
+    {
+      "dato": "2026-06-13", "start": "14:00", "slutt": "17:00",
+      "stopp": "Vadsø", "arena": "Ytrebyfjæra",
+      "tittel": "Horisontti saunafest UNG",
+      "detaljer": "For ungdom født 2006–2009",
+      "status": "gratis",
+      "bestilling": "https://minside.periode.no/booking/wxLQrgPmNVnxEZQJEgpu/e7HJWDoyP2WVElyS0Tfi/2026-06-13/14:00"
+    },
+    {
+      "dato": "2026-06-13", "start": "18:00", "slutt": "21:00",
+      "stopp": "Vadsø", "arena": "Ytrebyfjæra",
+      "tittel": "Horisontti saunafest og saunamarked",
+      "detaljer": "18 år",
+      "status": "bestill",
+      "bestilling": "https://minside.periode.no/booking/wxLQrgPmNVnxEZQJEgpu/yM7aP5ykait8Wop4zw2G/2026-06-13/18:00"
+    },
+    {
+      "dato": "2026-06-14", "start": "10:00", "slutt": "15:00",
+      "stopp": "Vadsø", "arena": "Finnmark Surf",
+      "tittel": "Surf, yoga og sauna",
+      "detaljer": "",
+      "status": "utsolgt",
+      "bestilling": "https://minside.periode.no/booking/wxLQrgPmNVnxEZQJEgpu/uTZ767ksWB0MFr8USkEF/2026-06-14/10:00"
+    },
+    {
+      "dato": "2026-06-14", "start": "11:00", "slutt": "12:00",
+      "stopp": "Vadsø", "arena": "Horisontti",
+      "tittel": "Aufguss med Steinar",
+      "detaljer": "Rabatt for medlemmer",
+      "status": "bestill",
+      "bestilling": "https://minside.periode.no/booking/ain5J08DxeR3nQyCvcp0/tQiOA43RRsMqY5vhPJOX/2026-06-14/11:00"
+    },
+    {
+      "dato": "2026-06-14", "start": "17:00", "slutt": "21:00",
+      "stopp": "Vadsø", "arena": "Varanger Panorama",
+      "tittel": "Sauna og tyrkisk bad",
+      "detaljer": "To runder: 17–19 og 19–21",
+      "status": "bestill",
+      "bestilling": "https://minside.periode.no/booking/wxLQrgPmNVnxEZQJEgpu/2aqduOZ7DHoWduJHPLf3"
+    }
+  ]
+}

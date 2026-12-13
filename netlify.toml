@@ -1,0 +1,36 @@
+# Netlify publiserer mappen site/ som den er. Ingen byggesteg på serveren:
+# siden bygges med `python3 build.py` før endringer sendes til GitHub.
+[build]
+  publish = "site"
+  command = ""
+
+[[headers]]
+  for = "/fonter/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Gamle adresser fra Duda-siden sendes videre til de nye
+[[redirects]]
+  from = "/about"
+  to = "/om/"
+  status = 301
+
+[[redirects]]
+  from = "/program-2026"
+  to = "/program/"
+  status = 301
+
+[[redirects]]
+  from = "/program-2025"
+  to = "/program/"
+  status = 301
+
+[[redirects]]
+  from = "/vilkår-og-betingelser"
+  to = "/vilkar/"
+  status = 301
+
+[[redirects]]
+  from = "/vilk%C3%A5r-og-betingelser"
+  to = "/vilkar/"
+  status = 301

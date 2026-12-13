@@ -1,0 +1,50 @@
+{
+  "saunavett": [
+    "Bading og badstu skjer på eget ansvar.",
+    "Sitt på et håndkle.",
+    "Bruk bare ferskvann på ovnen. Spør før du slår på vann eller dufter.",
+    "Gå ut med en gang hvis du blir uvel eller svimmel.",
+    "Drikk vann og ta jevnlige pauser.",
+    "Ingen alkohol eller røyking i badstua.",
+    "Hver badstu kan ha egne regler – følg dem.",
+    "Vis hensyn til de rundt deg."
+  ],
+  "ta_med": [
+    "Badetøy",
+    "To håndklær – ett å sitte på, ett å tørke seg med",
+    "Badekåpe eller varme klær til pausene",
+    "Badesko til fjæra",
+    "Vannflaske"
+  ],
+  "reise": [
+    "Vadsø, Vardø og Kirkenes har alle flyplass.",
+    "Mellom stedene langs fjorden går det buss, og under festivalen kjører badekåpebussen egne turer – se programmet.",
+    "Med bil er det omtrent [TIMER] fra Vadsø til Vardø og [TIMER] fra Vadsø til Bugøynes."
+  ],
+  "sporsmal": [
+    {
+      "sporsmal": "Må jeg ha badet i badstu før?",
+      "svar": "Nei. Festivalen er for nybegynnere og erfarne badere. Spør gjerne vertene – de hjelper deg i gang."
+    },
+    {
+      "sporsmal": "Hva koster det?",
+      "svar": "Prisen står på hvert arrangement når du bestiller. Noe er gratis, som saunafesten for barn og familie."
+    },
+    {
+      "sporsmal": "Kan jeg gi billetten min til noen andre?",
+      "svar": "Ja. Du kan overføre bestillingen til et annet navn uten kostnad."
+    },
+    {
+      "sporsmal": "Får jeg pengene tilbake hvis jeg ikke kan komme?",
+      "svar": "Enkeltbilletter refunderes ikke, og bestillinger kan ikke flyttes til et annet tidspunkt. Les mer i vilkårene."
+    },
+    {
+      "sporsmal": "Hva skjer hvis været stopper et arrangement?",
+      "svar": "Ved ekstremvær og andre forhold vi ikke rår over, gis det ikke refusjon. Vi gir beskjed så tidlig vi kan på Instagram og Facebook."
+    },
+    {
+      "sporsmal": "Er det aldersgrense?",
+      "svar": "Noen arrangementer er for 18 år og over, og noen er laget spesielt for barn, familier og ungdom. Det står på hvert arrangement i programmet."
+    }
+  ]
+}
