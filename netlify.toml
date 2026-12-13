@@ -2,7 +2,6 @@
 # siden bygges med `python3 build.py` før endringer sendes til GitHub.
 [build]
   publish = "site"
-  command = ""
 
 [[headers]]
   for = "/fonter/*"
@@ -23,11 +22,6 @@
 [[redirects]]
   from = "/program-2025"
   to = "/program/"
-  status = 301
-
-[[redirects]]
-  from = "/vilkår-og-betingelser"
-  to = "/vilkar/"
   status = 301
 
 [[redirects]]
