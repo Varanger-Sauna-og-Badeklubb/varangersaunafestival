@@ -1,5 +1,10 @@
 {
-  "stopp": ["Vardø", "Vadsø", "Bugøynes", "Kirkenes"],
+  "stopp": [
+    "Vardø",
+    "Vadsø",
+    "Bugøynes",
+    "Kirkenes"
+  ],
   "hovedstopp": "Vadsø",
   "saunaer": [
     {
@@ -7,7 +12,7 @@
       "navn": "Flyt",
       "stopp": "Vardø",
       "sted": "Vardø havn",
-      "om": "Flytende badstu i havna – den første i arktisk klimasone. De modige tar et dykk i Barentshavet rett utenfor døra.",
+      "om": "Flytende badstu i havna, den første i arktisk klimasone! Er du tøff, tar du deg et dypp i Barentshavet rett utenfor døra.",
       "bilde": "bilder/flyt.jpg",
       "lenke": "",
       "forside": true
@@ -17,7 +22,7 @@
       "navn": "Varanger View",
       "stopp": "Vardø",
       "sted": "Vardø",
-      "om": "Hytter med vid utsikt, og mål for badekåpebussen fra Vadsø.",
+      "om": "Hytter med utsikt som tar pusten fra deg. Badekåpebussen fra Vadsø har stoppa her.",
       "bilde": "bilder/varanger-view.jpg",
       "lenke": "",
       "forside": false
@@ -27,7 +32,7 @@
       "navn": "Horisontti",
       "stopp": "Vadsø",
       "sted": "Ytrebyfjæra, Vadsø",
-      "om": "Arkitekttegnet fellesbadstu i fjæra, med hele Varangerfjorden i vinduet.",
+      "om": "Arkitekttegna fellesbadstu i Ytrebyfjæra, med hele Varangerfjorden i vinduet.",
       "bilde": "bilder/horisontti.jpg",
       "lenke": "",
       "forside": true
@@ -37,7 +42,7 @@
       "navn": "Dolonenbadet",
       "stopp": "Vadsø",
       "sted": "Mellomgata 17, Vadsø",
-      "om": "Vedfyrt badstu i et gammelt fjøs, i drift siden 1974. Eget hvilerom og terrasse, og kort vei til Ytrebyfjæra for å kjøle seg ned.",
+      "om": "Vedfyrt badstu i et gammelt fjøs, i drift siden 1974! Eget hvilerom og terrasse, og kort vei til fjæra når du må kjøle deg ned.",
       "bilde": "bilder/dolonenbadet.jpg",
       "lenke": "",
       "forside": true
@@ -47,7 +52,7 @@
       "navn": "Varanger Panorama",
       "stopp": "Vadsø",
       "sted": "Vadsø",
-      "om": "Badstu og tyrkisk bad med panoramautsikt over Varangerfjorden.",
+      "om": "Badstu og tyrkisk bad med utsikt over hele fjorden. Og pizza, om du er heldig 🍕",
       "bilde": "bilder/varanger-panorama.jpg",
       "lenke": "",
       "forside": false
@@ -57,7 +62,7 @@
       "navn": "Jomisko-badstua",
       "stopp": "Vadsø",
       "sted": "Høyvik, Vadsø",
-      "om": "Fra 1860. Opprinnelig en røykbadstu uten pipe – nylig restaurert, nå med pipe og ovn.",
+      "om": "Fra 1860! Opprinnelig røykbadstu uten pipe, nå restaurert med pipe og ovn. Og som det lukter!",
       "bilde": "bilder/jomisko.jpg",
       "lenke": "",
       "forside": true
@@ -67,7 +72,7 @@
       "navn": "Finnmark Surf",
       "stopp": "Vadsø",
       "sted": "Varangerhalvøya",
-      "om": "Surfekurs og guiding på Varangerhalvøya – med teltbadstu når du kommer opp av bølgene.",
+      "om": "Surfekurs og guiding på Varangerhalvøya, og teltbadstu når du kommer opp av bølgene.",
       "bilde": "bilder/finnmark-surf.jpg",
       "lenke": "",
       "forside": false
@@ -77,7 +82,7 @@
       "navn": "Barents saunacamp",
       "stopp": "Bugøynes",
       "sted": "Bugøynes",
-      "om": "Storsauna med plass til 70, tett på Barentshavet.",
+      "om": "Storsauna med plass til 70 (!), tett på Barentshavet.",
       "bilde": "bilder/barents-saunacamp.jpg",
       "lenke": "",
       "forside": true
@@ -87,7 +92,7 @@
       "navn": "Jäämeren sauna",
       "stopp": "Bugøynes",
       "sted": "Bugøynes",
-      "om": "«Ishavsbadstua» – vedfyrt, rett ved havet, med trapp ned til stranda.",
+      "om": "«Ishavsbadstua» på finsk. Vedfyrt, rett ved havet og med trapp ned til stranda.",
       "bilde": "bilder/jaameren-sauna.jpg",
       "lenke": "",
       "forside": false
@@ -97,7 +102,7 @@
       "navn": "Saunaflåte",
       "stopp": "Bugøynes",
       "sted": "Varanger brygge, Bugøynes",
-      "om": "Badstu på en flåte ved kaia, med utsikt over fjorden og kaldt vann rett utenfor.",
+      "om": "Badstu på flåte ved kaia, med utsikt over fjorden og kaldt vann rett utenfor.",
       "bilde": "bilder/saunaflate.jpg",
       "lenke": "",
       "forside": false
@@ -107,7 +112,7 @@
       "navn": "Badstujurt",
       "stopp": "Kirkenes",
       "sted": "Førstevann, Kirkenes",
-      "om": "Stor jurt med bjørkestamme og to vedovner, og brygge for et kaldt dykk. Drives av Kirkenes badstuforening.",
+      "om": "Stor jurt med bjørkestamme og to vedovner, og brygge for et kaldt dypp. Drives av Kirkenes badstuforening.",
       "bilde": "bilder/badstujurt.jpg",
       "lenke": "",
       "forside": true

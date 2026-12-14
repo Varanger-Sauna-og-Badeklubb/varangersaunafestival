@@ -33,8 +33,11 @@ STATUSER = {
 }
 MENY = [("program/", "Program"), ("saunaene/", "Saunaene"),
         ("om/", "Om festivalen"), ("praktisk/", "Praktisk")]
-TEMAER = {"midnattssol": "Midnattssol", "multe": "Multe og myr", "tyttebaer": "Tyttebær og røyk"}
-TEMAFARGER = {"midnattssol": ("#F2A27E", "#17324A"), "multe": ("#E8892B", "#2F3B25"), "tyttebaer": ("#B0213A", "#3B1E24")}
+TEMAER = {"tyttebaer": "Tyttebær", "roykglor": "Røyk og glør", "einer": "Einer", "fjordnatt": "Fjordnatt",
+          "kobber": "Kobberkjele", "midnattssol": "Midnattssol", "multe": "Multe og myr"}
+TEMAFARGER = {"midnattssol": ("#F2A27E", "#17324A"), "multe": ("#E8892B", "#2F3B25"), "tyttebaer": ("#B0213A", "#3B1E24"),
+              "roykglor": ("#1E1A18", "#E0622F"), "einer": ("#2E4A3A", "#E8C87A"), "fjordnatt": ("#1F4E6B", "#142B3A"),
+              "kobber": ("#8E4322", "#2F211A")}
 
 advarsler, feil = [], []
 FORHANDSVISNING = False
@@ -169,6 +172,25 @@ def markdown(tekst):
 
 # ---------- sidemal ----------
 
+def stottenavn(x):
+    if isinstance(x, str):
+        return e(x)
+    navn = e(x["navn"])
+    return f'<a href="{e(x["url"])}">{navn}</a>' if x.get("url") else navn
+
+
+def stottekort(x, nr):
+    if isinstance(x, str):
+        x = {"navn": x}
+    if x.get("logo") and (STATISK / x["logo"]).exists():
+        inn = f'<img src="{{ROT}}{e(x["logo"])}" alt="{e(x["navn"])}" class="stottelogo">'
+    else:
+        inn = f'<span>{e(x["navn"])}</span>'
+    if x.get("url"):
+        inn = f'<a href="{e(x["url"])}">{inn}</a>'
+    return f"<li>{inn}</li>"
+
+
 def side(f, sti, tittel, beskrivelse, innhold, aktiv=None, absolutt=False):
     dybde = -1 if absolutt else sti.count("/")
     gjeldende = ' aria-current="page"'
@@ -179,12 +201,17 @@ def side(f, sti, tittel, beskrivelse, innhold, aktiv=None, absolutt=False):
         f'<li><a href="{e(f[k])}">{n}</a></li>'
         for k, n in (("instagram", "Instagram"), ("facebook", "Facebook")) if f.get(k))
     epost = f'<li><a href="mailto:{e(f["epost"])}">{e(f["epost"])}</a></li>' if f.get("epost") else ""
-    stotte = "<br>".join(e(s) for s in f.get("stottespillere", []))
+    stotte = "".join(stottekort(x, i) for i, x in enumerate(f.get("stottespillere", []), 1))
+    foto = f.get("fotografer", [])
+    fotolinje = f'<p class="dempet" style="margin-top:16px;font-size:14px">Foto: {e(", ".join(foto))}</p>' if foto else ""
     full_tittel = f"{tittel} – {f['navn']}" if tittel else f"{f['navn']} {f['aar']}"
     kanonisk = f["domene"].rstrip("/") + "/" + sti
     tema = f.get("tema", "midnattssol")
+    logo = f.get("logo", {}).get("navn")
+    logo_html = (f'<img src="{{ROT}}{e(logo)}" alt="{e(f["navn"])}" width="845" height="91">'
+                 if logo and (STATISK / logo).exists() else e(f["navn"]))
     dok = f"""<!doctype html>
-<html lang="no" data-tema="{e(f.get('tema', 'midnattssol'))}">
+<html lang="no" data-tema="{e(f.get('tema', 'midnattssol'))}" data-strek="{e(f.get('strek', 'sag'))}" data-glod="{e(f.get('glod', 'nei'))}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -201,17 +228,17 @@ def side(f, sti, tittel, beskrivelse, innhold, aktiv=None, absolutt=False):
 <body>
 <a class="hopp" href="#innhold">Hopp til innhold</a>
 <header class="topp"><div class="ramme">
-<a class="logo" href="{lenke('', dybde)}">{e(f['navn'])}</a>
+<a class="logo" href="{lenke('', dybde)}">{logo_html}</a>
 <nav class="meny" aria-label="Hovedmeny">{meny}<a class="knapp" href="{lenke('program/', dybde)}">Kjøp billett</a></nav>
 </div></header>
 <main id="innhold">
 {innhold}
 </main>
 <footer class="bunn"><div class="ramme">
-<div class="kol bred"><p class="hilsen">Vi dampes.</p>
-<p class="dempet">{e(f['navn'])} arrangeres av {e(f['arrangor'])}, {e(f['arrangor_sted'])}.</p></div>
+<div class="kol bred"><p class="hilsen">Vi dampes! &lt;3</p>
+<p class="dempet">{e(f['navn'])} arrangeres av {e(f['arrangor'])}, {e(f['arrangor_sted'])}.</p>{fotolinje}</div>
 <div class="kol"><ul>{sosialt}{epost}<li><a href="{lenke('vilkar/', dybde)}">Vilkår og betingelser</a></li></ul></div>
-<div class="kol"><p class="dempet">Festivalen støttes av</p><p>{stotte}</p></div>
+<div class="kol"><p class="dempet">Festivalen støttes av</p><ul class="stottebunn">{stotte}</ul></div>
 </div></footer>
 {temavelger() if FORHANDSVISNING else ""}
 </body>
@@ -220,18 +247,37 @@ def side(f, sti, tittel, beskrivelse, innhold, aktiv=None, absolutt=False):
     return dok.replace("{ROT}", "/" if absolutt else "../" * dybde)
 
 
+STREKER = {"stein-en": "Ovnssteiner, én farge", "stein": "Ovnssteiner", "stein-strek": "Tegnet", "stein-haug": "Steinhaug", "stein-glod": "Glør",
+           "sag": "Sagtakker", "benk": "Badstubenk", "damp": "Damp",
+           "varme": "Varmebølge", "straler": "Varmestråler", "tagget": "Tagget"}
+VELGER = []  # tom liste = ingen velger i forhåndsvisningen
+
+
+VELGER_TEMA = []
+VELGER_STREK = ["varme", "straler", "tagget"]
+
+
 def temavelger():
-    """Liten velger som bare finnes i forhåndsvisningen, for å prøve fargetemaene."""
-    knapper = "".join(
-        f'<button type="button" data-t="{k}"><i style="background:{TEMAFARGER[k][0]};box-shadow:7px 0 0 {TEMAFARGER[k][1]}"></i>'
-        f'<span style="margin-left:7px">{e(n)}</span></button>' for k, n in TEMAER.items())
-    return (f'<div class="temavelger" aria-label="Prøv fargetema"><span>Tema:</span>{knapper}</div>'
+    """Velger som bare finnes i forhåndsvisningen: prøv streker (og ev. farger)."""
+    grupper = []
+    if VELGER_TEMA:
+        grupper.append(("Farger", "tema", "".join(
+            f'<button type="button" data-k="tema" data-v="{k}"><i style="background:{TEMAFARGER[k][0]};box-shadow:7px 0 0 {TEMAFARGER[k][1]}"></i>'
+            f'<span style="margin-left:7px">{e(TEMAER[k])}</span></button>' for k in VELGER_TEMA)))
+    if VELGER_STREK:
+        grupper.append(("Streker", "strek", "".join(
+            f'<button type="button" data-k="strek" data-v="{k}">{e(STREKER[k])}</button>' for k in VELGER_STREK)))
+    if not grupper:
+        return ""
+    knapper = "".join(f'<span style="margin-left:8px">{t}:</span>{h}' for t, _, h in grupper)
+    nokler = ",".join(f"'{k}'" for _, k, _ in grupper)
+    return (f'<div class="temavelger" aria-label="Prøv streker">{knapper}</div>'
             """<script>{
 const r=document.documentElement, b=[...document.querySelectorAll('.temavelger button')];
-function sett(t){r.dataset.tema=t;b.forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));try{localStorage.setItem('vsf-tema',t)}catch(_){}}
-let t=null;try{t=localStorage.getItem('vsf-tema')}catch(_){}
-sett(t||r.dataset.tema);b.forEach(x=>x.addEventListener('click',()=>sett(x.dataset.t)));
-}</script>""")
+function sett(k,v){r.dataset[k]=v;b.forEach(x=>{if(x.dataset.k===k)x.setAttribute('aria-pressed',x.dataset.v===v)});try{localStorage.setItem('vsf5-'+k,v)}catch(_){}}
+[NOKLER].forEach(k=>{let v=null;try{v=localStorage.getItem('vsf5-'+k)}catch(_){}sett(k,v||r.dataset[k])});
+b.forEach(x=>x.addEventListener('click',()=>sett(x.dataset.k,x.dataset.v)));
+}</script>""".replace("NOKLER", nokler))
 
 
 # ---------- byggeklosser ----------
@@ -315,9 +361,14 @@ def bygg_sider(f, saunaer, prog_naa, prog_sist, praktisk, vilkar):
                         f'<div class="hoyre">{smakebiter(f)}</div></div>')
 
     utvalgte = [s for s in saunaer["saunaer"] if s.get("forside")][:6]
+    stripe = f.get("bildestripe", [])
+    stripe_html = ('<div class="ramme bildestripe">'
+                   + "".join(bilde(b["fil"], b["alt"], b["alt"], "stripe", i + 1) for i, b in enumerate(stripe))
+                   + "</div>") if stripe else ""
     sider[""] = side(f, "", "", f["ingress"], f"""
 <section class="felt"><div class="ramme hero">
-<div class="hero-tittel"><p class="etikett glod">{e(f['smaatittel'])}</p>
+<div class="hero-tittel"><svg class="damp" viewBox="0 0 72 64" aria-hidden="true"><path d="M14 60 C4 48 24 40 14 28 S24 10 14 2"/><path d="M36 60 C26 48 46 40 36 28 S46 10 36 2"/><path d="M58 60 C48 48 68 40 58 28 S68 10 58 2"/></svg>
+<p class="etikett glod">{e(f['smaatittel'])}</p>
 <h1>{e(f['tittel']).replace(chr(10), '<br>')}</h1></div>
 <div class="hero-tekst"><p>{e(f['ingress'])}</p><p class="datolinje">{datolinje}</p></div>
 </div>
@@ -328,8 +379,9 @@ def bygg_sider(f, saunaer, prog_naa, prog_sist, praktisk, vilkar):
 <div class="hoyre"><div class="spalter"><p class="stor-tekst">{e(f['om_kort'])}</p>
 <div class="brodtekst">{''.join(f'<p>{e(p)}</p>' for p in f['om_avsnitt'])}</div></div>{sitat_html}</div>
 </section>
+{stripe_html}
 <section class="fjord"><div class="ramme seksjon">
-<div class="seksjon-hode" style="margin-bottom:64px"><h2>Én linje langs fjorden</h2><p class="dempet" style="max-width:420px">{e(f['linjetekst'])}</p></div>
+<div class="seksjon-hode" style="margin-bottom:64px"><h2>Badstu langs hele fjorden</h2><p class="dempet" style="max-width:420px">{e(f['linjetekst'])}</p></div>
 {fjordlinje(saunaer, 0)}
 </div></section>
 <section class="ramme seksjon">{prog_forside}</section>
@@ -338,7 +390,7 @@ def bygg_sider(f, saunaer, prog_naa, prog_sist, praktisk, vilkar):
 <div class="saunagrid">{''.join(saunakort(s, i + 1) for i, s in enumerate(utvalgte))}</div>
 </section>
 <section class="lys"><div class="ramme seksjon delt">
-<div class="venstre"><h2 style="margin-bottom:16px">Saunavett</h2><p class="dempet">Første gang? Dette er det viktigste.</p>
+<div class="venstre"><h2 style="margin-bottom:16px">Saunavett</h2><p class="dempet">Første gang? Slapp av, det er ikke så farlig! Bare husk dette:</p>
 <p style="margin-top:16px"><a href="{lenke('praktisk/', 0)}">Mer praktisk info →</a></p></div>
 <div class="hoyre">{nummerliste(praktisk['saunavett'])}</div>
 </div></section>
@@ -372,24 +424,50 @@ def bygg_sider(f, saunaer, prog_naa, prog_sist, praktisk, vilkar):
     sider["saunaene/"] = side(f, "saunaene/", "Saunaene",
                               f"{len(saunaer['saunaer'])} badstuer langs Varangerfjorden, fra Vardø til Kirkenes.", f"""
 <div class="felt"><div class="ramme sidetittel"><p class="etikett glod">{e(f['smaatittel'])}</p><h1>Saunaene</h1>
-<p class="ingress">{len(saunaer['saunaer'])} badstuer langs fjorden – fra flytende badstu i Vardø havn til en røykbadstu fra 1860.</p></div></div>
+<p class="ingress">{len(saunaer['saunaer'])} badstuer langs fjorden, fra flytende badstu i Vardø havn til ei gammel røykbadstu fra 1860!</p></div></div>
 <section class="fjord"><div class="ramme seksjon">{fjordlinje(saunaer, 1)}</div></section>
 <section class="ramme seksjon">{''.join(grupper)}</section>
 """, "saunaene/")
 
     # Om
-    stotte = "".join(f"<li><span>{i:02d}</span><span>{e(s)}</span></li>" for i, s in enumerate(f["stottespillere"], 1))
-    sider["om/"] = side(f, "om/", "Om festivalen", f["om_kort"], f"""
-<div class="felt"><div class="ramme sidetittel"><p class="etikett glod">Om festivalen</p><h1>Varme, folk<br>og tradisjon</h1></div></div>
-<section class="ramme seksjon delt">
-<div class="venstre"><p class="etikett">Historien</p></div>
-<div class="hoyre"><p class="stor-tekst" style="max-width:820px">{e(f['om_kort'])}</p>
-<div class="brodtekst" style="margin-top:32px;max-width:680px">{''.join(f'<p>{e(p)}</p>' for p in f['om_avsnitt'])}</div>
-{sitat_html}</div>
-</section>
+    om = f.get("om", {})
+    stotte = "".join(stottekort(x, i) for i, x in enumerate(f["stottespillere"], 1))
+    galleri = om.get("galleri", [])
+    galleri_html = ('<section class="ramme seksjon"><div class="galleri">' + "".join(
+        f'<figure>{bilde(g["fil"], g["alt"], g["alt"], "galleribilde", i)}'
+        + (f'<figcaption>Foto: {e(g["foto"])}</figcaption>' if g.get("foto") else "") + "</figure>"
+        for i, g in enumerate(galleri)) + "</div></section>") if galleri else ""
+    seksjoner = "".join(
+        f'<section class="ramme seksjon delt{" strek-topp" if i else ""}"><div class="venstre"><h2>{e(sek["tittel"])}</h2></div>'
+        f'<div class="hoyre brodtekst stor-tekst" style="max-width:760px">{"".join(f"<p>{e(a)}</p>" for a in sek["avsnitt"])}</div></section>'
+        for i, sek in enumerate(om.get("seksjoner", [])))
+    oyeblikk = om.get("oyeblikk", [])
+    oyeblikk_html = (
+        '<section class="lys"><div class="ramme seksjon delt"><div class="venstre"><h2>Øyeblikk fra festivalen</h2>'
+        '<p class="dempet" style="margin-top:16px">Litt av det vi opplevde i 2026 ❤️</p></div>'
+        '<div class="hoyre"><ul class="smakebiter oyeblikk">'
+        + "".join(f'<li class="{"med-bilde" if o.get("bilde") else ""}">'
+                  + (bilde(o["bilde"], o.get("alt", ""), o.get("alt", ""), "liten", i) if o.get("bilde") else "")
+                  + f'<div><h3>{e(o["tittel"])}</h3><p>{e(o["tekst"])}</p></div></li>' for i, o in enumerate(oyeblikk))
+        + "</ul></div></div></section>") if oyeblikk else ""
+    komite = om.get("komite", [])
+    komite_html = (
+        '<section class="ramme seksjon delt strek-topp"><div class="venstre"><h2>Festivalkomiteen</h2></div>'
+        '<div class="hoyre"><ul class="smakebiter">'
+        + "".join(f'<li><h3>{e(k["navn"])}</h3><p>{e(k.get("rolle", ""))}</p></li>' for k in komite)
+        + "</ul></div></section>") if komite else ""
+    sider["om/"] = side(f, "om/", "Om festivalen", om.get("ingress", f["om_kort"]), f"""
+<div class="felt"><div class="ramme sidetittel"><p class="etikett glod">Om festivalen</p><h1>{e(om.get("tittel", "Om oss"))}</h1>
+<p class="ingress">{e(om.get("ingress", ""))}</p></div>
+{f'<div class="ramme">{bilde(om["bilde"]["fil"], om["bilde"]["alt"], om["bilde"]["alt"], "toppbilde", 2)}</div>' if om.get("bilde") else ""}</div>
+{seksjoner}
+{komite_html}
+{oyeblikk_html}
+{galleri_html}
+<div class="ramme" style="padding-block:clamp(48px, 6vw, 72px)">{sitat_html}</div>
 <section class="lys"><div class="ramme seksjon delt">
-<div class="venstre"><h2>Støttespillere</h2></div>
-<div class="hoyre"><ol class="nummerliste">{stotte}</ol></div>
+<div class="venstre"><h2>Støttespillere</h2><p class="dempet" style="margin-top:16px">TUSEN TAKK for at dere gjør festivalen mulig! ❤️</p></div>
+<div class="hoyre"><ul class="stotteliste">{stotte}</ul></div>
 </div></section>
 """, "om/")
 
@@ -397,7 +475,8 @@ def bygg_sider(f, saunaer, prog_naa, prog_sist, praktisk, vilkar):
     sporsmal = "".join(f'<details><summary>{e(q["sporsmal"])}</summary><div><p>{e(q["svar"])}</p></div></details>'
                        for q in praktisk["sporsmal"])
     sider["praktisk/"] = side(f, "praktisk/", "Praktisk info", "Saunavett, hva du skal ta med, reise og spørsmål og svar.", f"""
-<div class="felt"><div class="ramme sidetittel"><p class="etikett glod">Før du kommer</p><h1>Praktisk</h1></div></div>
+<div class="felt"><div class="ramme sidetittel"><p class="etikett glod">Før du kommer</p><h1>Praktisk</h1><p class="ingress">Alt du lurer på før du hiver deg i dampen.</p></div>
+{f'<div class="ramme">{bilde(praktisk["bilde"]["fil"], praktisk["bilde"]["alt"], praktisk["bilde"]["alt"], "toppbilde", 3)}</div>' if praktisk.get("bilde") else ""}</div>
 <section class="ramme seksjon delt">
 <div class="venstre"><h2>Saunavett</h2></div><div class="hoyre">{nummerliste(praktisk['saunavett'])}</div>
 </section>
@@ -484,6 +563,8 @@ def main():
     finn_plassholdere(vilkar, "vilkar.md")
     if f.get("tema", "midnattssol") not in TEMAER:
         feil.append(f"festival.json: «tema» må være en av {', '.join(TEMAER)}")
+    if f.get("strek", "sag") not in STREKER:
+        feil.append(f"festival.json: «strek» må være en av {', '.join(STREKER)}")
     if not f.get("epost"):
         advarsler.append("festival.json: ingen e-postadresse – kontakt-lenken vises ikke")
     if feil:
@@ -503,7 +584,7 @@ def main():
     if (STATISK / "bilder").exists():
         shutil.copytree(STATISK / "bilder", ut / "bilder")
     (ut / "404.html").write_text(side(f, "", "Fant ikke siden", "Siden finnes ikke.", f"""
-<div class="felt"><div class="ramme sidetittel"><h1>Her var det bare damp.</h1>
+<div class="felt"><div class="ramme sidetittel"><h1>Oisann, her var det bare damp.</h1>
 <p class="ingress">Siden finnes ikke. <a href="/">Gå til forsiden →</a></p></div></div>
 <div class="seksjon"></div>""", absolutt=True), encoding="utf-8")
     (ut / "llms.txt").write_text(llms_txt(f, saunaer, prog_naa, praktisk), encoding="utf-8")

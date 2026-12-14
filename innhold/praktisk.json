@@ -2,37 +2,37 @@
   "saunavett": [
     "Bading og badstu skjer på eget ansvar.",
     "Sitt på et håndkle.",
-    "Bruk bare ferskvann på ovnen. Spør før du slår på vann eller dufter.",
-    "Gå ut med en gang hvis du blir uvel eller svimmel.",
-    "Drikk vann og ta jevnlige pauser.",
-    "Ingen alkohol eller røyking i badstua.",
-    "Hver badstu kan ha egne regler – følg dem.",
-    "Vis hensyn til de rundt deg."
+    "Bare ferskvann på ovnen. Spør før du slår på vann eller dufter.",
+    "Blir du uvel eller svimmel? Gå ut med en gang.",
+    "Drikk vann og ta pauser.",
+    "Ingen alkohol eller røyk i badstua.",
+    "Hver badstu kan ha egne regler, følg dem.",
+    "Vis hensyn. Vi dampes sammen!"
   ],
   "ta_med": [
     "Badetøy",
-    "To håndklær – ett å sitte på, ett å tørke seg med",
+    "To håndklær: ett å sitte på og ett å tørke deg med",
     "Badekåpe eller varme klær til pausene",
-    "Badesko til fjæra",
+    "Badesko til fjæra (steinene er kalde!)",
     "Vannflaske"
   ],
   "reise": [
     "Vadsø, Vardø og Kirkenes har alle flyplass.",
-    "Mellom stedene langs fjorden går det buss, og under festivalen kjører badekåpebussen egne turer – se programmet.",
+    "Mellom stedene langs fjorden går det buss. Under festivalen kjører badekåpebussen egne turer, sjekk programmet!",
     "Med bil er det omtrent [TIMER] fra Vadsø til Vardø og [TIMER] fra Vadsø til Bugøynes."
   ],
   "sporsmal": [
     {
       "sporsmal": "Må jeg ha badet i badstu før?",
-      "svar": "Nei. Festivalen er for nybegynnere og erfarne badere. Spør gjerne vertene – de hjelper deg i gang."
+      "svar": "Nei da! Festivalen er for alle, enten du er badstuproff eller aldri har prøvd. Spør vertene, de hjelper deg gjerne i gang."
     },
     {
       "sporsmal": "Hva koster det?",
-      "svar": "Prisen står på hvert arrangement når du bestiller. Noe er gratis, som saunafesten for barn og familie."
+      "svar": "Prisen står på hvert arrangement når du bestiller. Noe er gratis, som saunafesten for barn og familie!"
     },
     {
       "sporsmal": "Kan jeg gi billetten min til noen andre?",
-      "svar": "Ja. Du kan overføre bestillingen til et annet navn uten kostnad."
+      "svar": "Ja! Du kan overføre bestillingen til et annet navn uten at det koster noe."
     },
     {
       "sporsmal": "Får jeg pengene tilbake hvis jeg ikke kan komme?",
@@ -46,5 +46,9 @@
       "sporsmal": "Er det aldersgrense?",
       "svar": "Noen arrangementer er for 18 år og over, og noen er laget spesielt for barn, familier og ungdom. Det står på hvert arrangement i programmet."
     }
-  ]
+  ],
+  "bilde": {
+    "fil": "bilder/termometer-kvae.jpg",
+    "alt": "Badstutermometer på trevegg med kvae som renner"
+  }
 }

@@ -1,64 +1,180 @@
 {
   "navn": "Varanger saunafestival",
-  "tema": "midnattssol",
+  "tema": "kobber",
   "aar": 2027,
-  "startdato": null,
-  "sluttdato": null,
-  "datoer_tekst": "Juni 2027 – datoene kommer",
+  "startdato": "2027-06-03",
+  "sluttdato": "2027-06-06",
+  "datoer_tekst": "3.–6. juni 2027",
   "sted_tekst": "Vadsø og hele Varanger",
   "smaatittel": "badstu · sauna · sávdnji",
   "tittel": "Damp, folk\nog fjord.",
-  "ingress": "Fire dager med badstu langs Varangerfjorden – fra Vardø i øst til Bugøynes i vest.",
+  "ingress": "Fire dager med badstu, iskald fjord og gode folk, fra Vardø i øst til Bugøynes i vest. Tervetuloa!",
   "toppbilde": {
-    "fil": "bilder/forside.jpg",
-    "alt": "Flyt, den flytende badstua i Vardø havn",
+    "fil": "bilder/handkle-vind-fjord.jpg",
+    "alt": "Badegjest kaster håndkleet til værs foran Varangerfjorden",
     "kreditering": "Foto: Sunniva Tønsberg Gaski"
   },
   "domene": "https://www.varangersaunafestival.no",
   "arrangor": "Varanger Sauna- og Badeklubb",
   "arrangor_sted": "Vadsø",
-  "epost": "",
+  "epost": "varangersaunafestival@gmail.com",
   "instagram": "https://www.instagram.com/saunafestivalen/",
   "facebook": "",
   "stottespillere": [
-    "Heia Vadsø-fondet",
-    "Periode"
+    {
+      "navn": "Heia Vadsø-fondet",
+      "url": "",
+      "logo": "bilder/stotte/heia-vadso.png"
+    },
+    {
+      "navn": "Periode",
+      "url": "https://periode.no",
+      "logo": "bilder/stotte/periode.png"
+    }
   ],
   "sitat": {
-    "tekst": "[LIM INN RAIJAS SITAT FRA DAGENS FORSIDE]",
+    "tekst": "Jeg kjørte fra Nurmijärvi i Finland til Varanger saunafestival, og totalt ble det 3570 km! Å bade i Ishavet og se hvaler var et høydepunkt, jeg skal delta igjen!",
     "navn": "Raija Lönnblad",
     "rolle": "deltaker i 2024"
   },
-  "om_kort": "Badstua kom til Finnmark med finske innvandrere for flere hundre år siden. Her møtes kvensk, norsk-finsk og samisk historie – og i dampen møtes folk som bor her og folk som kommer langveis fra.",
+  "om_kort": "Badstua kom hit med finske innvandrere for flere hundre år siden, og her har ho blitt. I Varanger er ikke badstu en trend. Det er sånn vi har gjort det i generasjoner, og det er vi stolte av!",
   "om_avsnitt": [
-    "Festivalen ble startet av ildsjeler i Varanger Sauna- og Badeklubb. Første gang var på den aller første nasjonale badstudagen i 2024, og samme år ble Vadsø kåret til Norges badstuhovedstad.",
-    "Du trenger ikke være erfaren. Ta med badetøy, håndkle og litt nysgjerrighet."
+    "Festivalen starta i 2024, da en gjeng badstugale ildsjeler i Varanger Sauna- og Badeklubb tenkte at dette MÅ flere få oppleve. Samme år ble Vadsø kåret til Norges badstuhovedstad. Det tar vi ganske seriøst 😉",
+    "Du trenger ikke være noen badstuproff. Ta med badetøy og håndkle, så tar vi oss av resten!"
   ],
-  "linjetekst": "Hopp på badekåpebussen, eller kjør selv. Hver stopp har sin egen badstu.",
+  "linjetekst": "Hopp på badekåpebussen eller kjør sjøl. Hvert stopp har sin egen badstu og sin egen historie.",
   "smakebiter": [
     {
       "tittel": "Aufguss",
-      "tekst": "Saunamestere som vifter varme og dufter gjennom rommet – et lite teaterstykke i dampen."
+      "tekst": "Saunamesteren kaster vann og dufter på steinene og vifter varmen rundt i rommet. Det MÅ oppleves!"
     },
     {
       "tittel": "Badekåpebussen",
-      "tekst": "Rett fra badstua og inn på bussen i badekåpe, videre langs fjorden til neste badstu."
+      "tekst": "Hopp inn i minibussen i badekåpe og bli med fra badstu til badstu langs fjorden. Fyttirakkern for en måte å starte helga på!"
     },
     {
       "tittel": "Saunafest i fjæra",
-      "tekst": "Ytrebyfjæra full av badstuer, marked og folk – med egne tider for barn, ungdom og voksne."
+      "tekst": "Ytrebyfjæra full av badstuer, marked og folk! Egne tider for unger, ungdom og voksne."
     },
     {
       "tittel": "Et lite stykke Finland",
-      "tekst": "Storsauna med aufguss i Bugøynes, ishavsbadstu og saunaflåte – med RIB fra Vadsø."
+      "tekst": "Med RIB fra Vadsø til Bugøynes, storsauna med aufguss og ishavsbadstu. Finland, bare i Norge. No niin!"
     },
     {
       "tittel": "Damebadstu",
-      "tekst": "Tradisjonell badstu bare for damer, i det gamle fjøset på Dolonenbadet."
+      "tekst": "Badstu bare for damer, i det gamle fjøset på Dolonenbadet. Prat, damp og god stemning!"
     },
     {
       "tittel": "Saunaquiz",
-      "tekst": "Hvor godt kan du egentlig badstu? Quiz på puben i Vadsø."
+      "tekst": "Hvor mye kan du egentlig om badstu? Finn det ut på pubquiz i Vadsø!"
     }
+  ],
+  "om": {
+    "tittel": "Hvem er vi?",
+    "ingress": "Vi er en gjeng frivillige i Vadsø som er litt (veldig) glad i badstu. Og vi vil så gjerne dele det med dæ!",
+    "seksjoner": [
+      {
+        "tittel": "Badstu er kultur her",
+        "avsnitt": [
+          "Badstua kom til Finnmark med finske innvandrere for flere hundre år siden. Her møtes kvensk, norsk-finsk og samisk historie, og badstua har vært en del av livet langs fjorden helt siden.",
+          "Festivalen er vår måte å feire det på. Både de gamle røykbadstuene og alle de nye som dukker opp langs Ruija ❤️"
+        ]
+      },
+      {
+        "tittel": "Sånn starta det",
+        "avsnitt": [
+          "Varanger saunafestival ble starta av ildsjeler i Varanger Sauna- og Badeklubb i Vadsø. Første festival var i 2024, samme år som Norge fikk sin aller første nasjonale badstudag og Vadsø ble kåret til Norges badstuhovedstad.",
+          "I 2026 arrangerte vi festivalen for tredje gang, med badstu fra Vardø til Kirkenes. Og vi er langt ifra ferdige!"
+        ]
+      },
+      {
+        "tittel": "Hvem står bak?",
+        "avsnitt": [
+          "Festivalen drives av frivillige i Varanger Sauna- og Badeklubb, med festivalsjef Hilde i spissen, sammen med badstuene og vertene langs fjorden. Uten dem hadde det ikke blitt noen festival!"
+        ]
+      },
+      {
+        "tittel": "Vil du være med?",
+        "avsnitt": [
+          "Vi trenger alltid flere hender! Fyre ovner, ta imot folk, rydde eller bare være blid i døra. Send oss en melding på Instagram, så finner vi noe som passer dæ."
+        ]
+      }
+    ],
+    "komite": [],
+    "oyeblikk": [
+      {
+        "tittel": "Navnet kom i siste liten",
+        "tekst": "Festivalsjef Hilde døpte om «saunaopplevelse-pakke» til «badekåpebussen» rett før festivalstart, midt i et intervju med iFinnmark. Ho så inn i krystallkula, for badekåpebuss ble det! 🔮",
+        "bilde": "bilder/sauer-paa-veien.jpg",
+        "alt": "Sauer krysser veien foran badekåpebussen"
+      },
+      {
+        "tittel": "Fra Oulu, via Nuorgam",
+        "tekst": "En kar fra Oulu så plakaten vår på K-Market i Nuorgam og kjørte helt til Varangerfjorden for å bli med på badekåpebussen. No niin! Det syns vi er enormt.",
+        "bilde": "bilder/solstraaler-silhuett.jpg",
+        "alt": "Bader med håndkle i motlys ved fjorden"
+      },
+      {
+        "tittel": "Fredag med badekåpebussen",
+        "tekst": "Velkomstdrink på Ekkerøy Lodge, en helt egen badstuolje fra Essensit og foredrag om kvensk arkitektur med Hallstein Guthu. Så tønnesauna med utsikt, Jomiskobadstua fra 1860 som luktet helt fantastisk, og bølgeplask på svaberget. Til slutt sauna, tyrkisk bad og pizza på Varanger Panorama. Fyttirakkern for en måte å starte helga på!",
+        "bilde": "bilder/svaberg-bad.jpg",
+        "alt": "To badende i bølgene ved svaberget"
+      }
+    ],
+    "bilde": {
+      "fil": "bilder/inn-i-fjorden-pledd.jpg",
+      "alt": "En bader vader ut i fjorden, rødt pledd på benken i forgrunnen"
+    },
+    "galleri": [
+      {
+        "fil": "bilder/hettegensere-strandlop.jpg",
+        "alt": "To i festivalgensere ser to badende løpe ut i havet"
+      },
+      {
+        "fil": "bilder/inn-i-tonnebadstua.jpg",
+        "alt": "Badegjest på vei inn i tønnebadstua i Ytrebyfjæra",
+        "foto": "Julie Weien Forøy"
+      },
+      {
+        "fil": "bilder/vindu-mot-havet.jpg",
+        "alt": "Badstuvindu som speiler havet"
+      },
+      {
+        "fil": "bilder/lop-mot-stranda.jpg",
+        "alt": "To badende løper over sanden mot fjorden i Ytrebyfjæra",
+        "foto": "Julie Weien Forøy"
+      },
+      {
+        "fil": "bilder/damp-paa-benken.jpg",
+        "alt": "Damp over badstubenken"
+      },
+      {
+        "fil": "bilder/bugoynes-stranda.jpg",
+        "alt": "Badende går fra badstua ned mot stranda i Bugøynes"
+      }
+    ]
+  },
+  "logo": {
+    "navn": "bilder/logo-navn.png",
+    "full": "bilder/logo.png"
+  },
+  "strek": "varme",
+  "bildestripe": [
+    {
+      "fil": "bilder/aufguss-ovn.jpg",
+      "alt": "Vann øses ved vedovnen mens flammene brenner"
+    },
+    {
+      "fil": "bilder/lop-i-sjoen.jpg",
+      "alt": "Fem badegjester løper ut i fjorden fra stranda"
+    },
+    {
+      "fil": "bilder/tonnebadstu-strand.jpg",
+      "alt": "Tønnebadstu ved stranda, badende på vei opp av fjorden"
+    }
+  ],
+  "fotografer": [
+    "Sunniva Tønsberg Gaski",
+    "Julie Weien Forøy"
   ]
 }
